@@ -50,5 +50,18 @@
       "text": "**PAGE NOT FOUND**",
       "font": "t-heading-1"
     }
+  },
+    "list-context.product-list": {
+    "blocks": ["product-summary.shelf"]
+  },
+  
+  "product-summary.shelf": {
+    "children": [
+      "product-summary-image",
+      "product-summary-name",
+      "product-summary-brand",
+      "product-summary-price",
+      "product-summary-buy-button"
+    ]
   }
 }

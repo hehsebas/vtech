@@ -1,0 +1,85 @@
+{
+  "store.custom#landing-page": {
+    "blocks": [
+      "image#mobile-phone",
+      "rich-text#lp-shelf-title",
+      "flex-layout.row#shelf",
+      "video#landing-page"
+  ]
+  },
+
+  "flex-layout.col#text-landing-page": {
+    "children": [
+      "rich-text#lp-shelf-title"
+    ],
+    "props": {
+      "blockclass": "textColumn",
+      "preventVerticalStretch": true
+    }
+  },
+
+  "rich-text#lp-shelf-title": {
+    "props": {
+      "text":
+      "# OFERTAS INCREIBLES CYBERFRIDAY.",
+      "blockClass": "title"
+    }
+  },
+
+  "image#mobile-phone": {
+    "props": {
+      "src": "https://sreinastore.vtexassets.com/assets/vtex.file-manager-graphql/images/7b8bba91-9824-4450-b56f-94ebce6cf69c___afb2004a6c7e80807235c63f59bce73d.png",
+      "maxHeight": "",
+      "maxWidth": "",
+      "width": "100%",
+      "blockClass": "storePrint"
+    }
+  },
+  "flex-layout.row#shelf": {
+    "children": [
+      "rich-text#lp-shelf-title",
+      "list-context.product-list#landing-page"
+    ]
+  },
+  "list-context.product-list#landing-page": {
+    "blocks": [
+      "product-summary.shelf"
+    ],
+    "children": [
+      "slider-layout#landing-page"
+    ],
+    "props": {
+      "collection": 138,
+      "orderBy": "OrderByTopSaleDESC"
+    }
+  },
+  "slider-layout#landing-page": {
+    "props": {
+      "itemsPerPage": {
+        "desktop": 4,
+        "tablet": 2,
+        "phone": 1
+      },
+      "showNavigationArrows": true,
+      "showPaginationDots": false,
+      "infinite": true,
+      "fullWidth": true,
+      "blockClass": "shelf"
+    }
+  },
+  "video#landing-page": {
+    "props": {
+      "src": "https://www.youtube.com/embed/9tjs0s78nRI?rel=0&modestbranding=1&showinfo=0",
+      "width": "100%",
+      "height": "100%",
+      "playsInline": false,
+      "controlsType": "none"
+    }
+  },
+  "rich-text#landing-page": {
+    "props": {
+      "text": "**Optimized store framework** \n Free your front-end with our React + Node store framework. Improve usability and SEO, while driving more conversion with modular components, single page applications, and a ready-for-PWA structure. \n **Multi-currency and language** \n Go international with multiple storefronts to support different languages and easily manage local currencies and payment conditions. \n **Serverless development platform** \n Reduce loading time, improve usability, and make the best out of SEO. Developing scalable components with a comprehensive, easy-to-use toolset, you can build stores faster than ever.",
+      "blockClass": "about"
+    }
+  }
+}

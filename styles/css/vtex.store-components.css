@@ -111,3 +111,28 @@
 .image {
   image-rendering: -webkit-optimize-contrast;
 }
+.listPriceValue {
+  color: #ff0000;
+}
+.listPriceLabel {
+  text-decoration: none;
+}
+.sellingPriceValue {
+  color: #0F3E99;
+  font-weight: bold;
+  font-size: 24px;
+}
+.discountContainer{
+  width: 100%;
+}
+.discountInsideContainer {
+  width: 20%;
+  height: 20%;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: medium;
+  font-weight: bold;
+  background-color: #0F3E99;
+}

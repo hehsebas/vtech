@@ -18,15 +18,23 @@
 }
 
 .nameContainer {
-  justify-content: start;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   padding-top: 1rem;
-  padding-bottom: 1rem;
+  padding-bottom: .5rem;
 }
-
+.productBrandContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: .5rem;
+}
 .brandName {
   font-weight: 600;
   font-size: 18px;
   color: #2E2E2E;
+  
 }
 
 .container {
@@ -39,4 +47,12 @@
 
 .image {
   border-radius: 0.25rem;
+}
+.image:hover {
+  scale: 1.05;
+  transition: all 0.3s ease-in-out;
+}
+.buyButton:hover {
+  scale: 1.05;
+  transition: all 0.3s ease-in-out;
 }

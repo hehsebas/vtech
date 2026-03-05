@@ -1,5 +1,5 @@
 {
-  "store.product": {
+  "store.product.product-comparison": {
     "children": [
       "flex-layout.row#product-breadcrumb",
       "condition-layout.product#availability",
@@ -8,7 +8,114 @@
       "product-specification-group#table",
       "shelf.relatedProducts",
       "product-reviews",
-      "product-questions-and-answers"
+      "product-questions-and-answers",
+      "product-assembly-options",
+      "product-comparison-drawer"
+    ]
+  },
+
+  /* =========================================
+     1. PRIMERA CONDICIÓN: DISPONIBILIDAD
+     ========================================= */
+  "condition-layout.product#availability": {
+    "props": {
+      "conditions": [
+        {
+          "subject": "isProductAvailable"
+        }
+      ],
+      "Then": "condition-layout.product#category-check", 
+      "Else": "flex-layout.row#product-availability" 
+    }
+  },
+
+  /* =========================================
+     2. SEGUNDA CONDICIÓN: POR CATEGORÍA
+     ========================================= */
+  "condition-layout.product#category-check": {
+    "props": {
+      "conditions": [
+        {
+          "subject": "productId", 
+          "arguments": {
+            "id": "1" 
+          }
+        }
+      ],
+      "Then": "flex-layout.row#product-special-layout", 
+      "Else": "flex-layout.row#product-main" 
+    }
+  },
+
+  /* =========================================
+     LAYOUT ESPECIAL (Para la Categoría ID 1)
+     ========================================= */
+  "flex-layout.row#product-special-layout": {
+    "props": {
+      "colGap": 7,
+      "marginTop": 4,
+      "marginBottom": 7,
+      "paddingTop": 7
+    },
+    "children": [
+      "flex-layout.col#right-col-special",
+      "flex-layout.col#stack"
+    ]
+  },
+
+  "flex-layout.col#right-col-special": {
+    "props": {
+      "preventVerticalStretch": true,
+      "rowGap": 0
+    },
+    "children": [
+      "rich-text#category-alert",
+      "flex-layout.row#product-name",
+      "product-rating-summary",
+      "flex-layout.row#list-price-savings",
+      "flex-layout.row#selling-price",
+      "product-installments",
+      "product-separator",
+      "product-identifier.product",
+      "sku-selector",
+      "product-quantity",
+      "flex-layout.row#buy-button",
+      "share#default"
+    ]
+  },
+
+  "rich-text#category-alert": {
+    "props": {
+      "text": "### PRODUCTO DE CATEGORÍA EXCLUSIVA",
+      "blockClass": "alert-category"
+    }
+  },
+
+  /* =========================================
+     LAYOUT NORMAL (Para cualquier otra categoría)
+     ========================================= */
+  "flex-layout.row#product-main": {
+    "props": {
+      "colGap": 7,
+      "rowGap": 7,
+      "marginTop": 4,
+      "marginBottom": 7,
+      "paddingTop": 7,
+      "paddingBottom": 7
+    },
+    "children": ["flex-layout.col#stack", "flex-layout.col#right-col"]
+  },
+
+  /* =========================================
+     RESTO DE COMPONENTES ORIGINALES
+     ========================================= */
+  "product-assembly-options": {
+    "props": {
+      "initiallyOpened": "always"
+    },
+    "children": [
+      "flex-layout.row#product-assembly-options",
+      "assembly-option-input-values"
     ]
   },
   "flex-layout.row#specifications-title": {
@@ -31,29 +138,6 @@
     },
     "children": ["product-description"]
   },
-  "condition-layout.product#availability": {
-    "props": {
-      "conditions": [
-        {
-          "subject": "isProductAvailable"
-        }
-      ],
-      "Then": "flex-layout.row#product-main",
-      "Else": "flex-layout.row#product-availability"
-    }
-  },
-  "flex-layout.row#product-main": {
-    "props": {
-      "colGap": 7,
-      "rowGap": 7,
-      "marginTop": 4,
-      "marginBottom": 7,
-      "paddingTop": 7,
-      "paddingBottom": 7
-    },
-    "children": ["flex-layout.col#stack", "flex-layout.col#right-col"]
-  },
-
   "stack-layout": {
     "props": {
       "blockClass": "product"
@@ -64,7 +148,6 @@
       "product-specification-badges"
     ]
   },
-
   "product-specification-badges": {
     "props": {
       "specificationGroupName": "Group",
@@ -73,7 +156,6 @@
       "displayValue": "SPECIFICATION_NAME"
     }
   },
-
   "flex-layout.col#stack": {
     "children": ["stack-layout"],
     "props": {
@@ -116,21 +198,18 @@
       "share#default"
     ]
   },
-
   "flex-layout.row#product-name": {
     "props": {
       "marginBottom": 3
     },
     "children": ["vtex.store-components:product-name"]
   },
-
   "sku-selector": {
     "props": {
       "variationsSpacing": 3,
       "showValueNameForImageVariation": true
     }
   },
-
   "flex-layout.row#buy-button": {
     "props": {
       "marginTop": 4,
@@ -138,7 +217,6 @@
     },
     "children": ["add-to-cart-button"]
   },
-
   "flex-layout.row#product-availability": {
     "props": {
       "colGap": 7,
@@ -170,7 +248,6 @@
     },
     "children": ["availability-subscriber"]
   },
-
   "share#default": {
     "props": {
       "social": {
